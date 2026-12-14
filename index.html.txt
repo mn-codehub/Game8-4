@@ -1,0 +1,505 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ستارگانِ راه</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/Vazirmatn-font-face.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#070b1f;color:#eef;line-height:1.9}
+#sky{position:fixed;inset:0;z-index:0;width:100%;height:100%}
+#dark{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:5;transition:opacity .8s}
+#app{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:14px 14px 60px}
+#ov{display:none;position:fixed;inset:0;z-index:10;background:rgba(3,5,20,.85);align-items:center;justify-content:center;padding:14px;overflow:auto}
+.ovin{max-width:560px;width:100%;max-height:92vh;overflow:auto}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#ffd770;color:#2a1a00;padding:10px 18px;border-radius:14px;z-index:20;transition:.35s;font-weight:700;max-width:90vw;text-align:center}
+#toast.on{transform:translateX(-50%) translateY(0)}
+#mute{position:fixed;top:10px;left:10px;z-index:12;background:#26336e;border:1px solid #4d5fb8;color:#fff;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem}
+.card{background:rgba(20,28,66,.86);border:1px solid #3a4890;border-radius:18px;padding:16px;margin:10px 0}
+.c{text-align:center}
+h1{font-size:2.2rem;color:#ffd770;text-shadow:0 0 18px #ffb84d}
+h2{color:#ffd770;margin-bottom:6px}
+h3{color:#ffe9a8;margin-bottom:6px}
+.sub,.sm{color:#b9c3f5;font-size:.9rem}
+.big{font-size:2.6rem}
+.logo{font-size:4rem;filter:drop-shadow(0 0 14px #ffb84d)}
+.btn{font-family:inherit;background:linear-gradient(#ffd770,#e9a93a);color:#2a1a00;border:0;border-radius:14px;padding:10px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px}
+.btn.g{background:#26336e;color:#eef;border:1px solid #4d5fb8}
+.btn:disabled{opacity:.4;cursor:default}
+.inp{font-family:inherit;display:block;width:100%;margin:6px 0;padding:10px;border-radius:12px;border:1px solid #4d5fb8;background:#0d1338;color:#fff;font-size:1rem}
+.hud{display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,44,.9);border:1px solid #3a4890;border-radius:14px;padding:6px 14px;font-size:.9rem;gap:8px;margin-top:34px}
+.sh{font-size:.7rem;letter-spacing:2px}
+.meta{font-size:.85rem;color:#b9c3f5;margin:8px 2px 4px}
+.rt{color:#ffd770}
+.pr{color:#9fe0ff;font-size:.9rem}
+.bash{display:flex;gap:10px;align-items:flex-start;background:rgba(255,215,112,.1);border:1px solid #8a7330;border-radius:16px;padding:10px 12px;margin:10px 0}
+.av{font-size:2rem}
+.tb{height:10px;background:#1a2255;border-radius:9px;overflow:hidden;margin:6px 0}
+.tb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ff9d2e,#ffe27a)}
+.qt{font-size:1.12rem;font-weight:700;margin-bottom:10px}
+.opt{font-family:inherit;display:block;width:100%;text-align:right;background:#1c2766;color:#eef;border:2px solid #3a4890;border-radius:14px;padding:10px 12px;margin:7px 0;font-size:1rem;cursor:pointer;line-height:1.8}
+.opt .n{display:inline-block;background:#3a4890;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-left:8px;font-size:.85rem}
+.opt.sel{border-color:#ffd770;background:#2b3a8c}
+.opt.ok{border-color:#47d17a;background:#17503a}
+.opt.no{border-color:#ff6b6b;background:#592230}
+.opt.rm{opacity:.25;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.hint{background:#13214f;border-right:4px solid #9fe0ff;padding:8px 12px;border-radius:10px;margin-bottom:8px;font-size:.95rem}
+.pws{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pw{font-family:inherit;flex:1;min-width:82px;background:#1c2766;color:#eef;border:1px solid #4d5fb8;border-radius:12px;padding:6px 4px;cursor:pointer;font-size:1.2rem;display:flex;flex-direction:column;align-items:center}
+.pw small{font-size:.68rem}
+.pw b{font-size:.8rem;color:#ffd770}
+.pw.on{border-color:#ffd770;background:#4a3a10}
+.pw:disabled{opacity:.35;cursor:default}
+.fb.good{border-color:#47d17a}
+.fb.bad{border-color:#ff6b6b}
+.pt{color:#ffd770;font-weight:700}
+.cmap{width:100%;max-height:300px}
+.nd{cursor:pointer}
+.nd circle{fill:#26336e;stroke:#4d5fb8;stroke-width:2}
+.nd.d circle{fill:#ffd770;stroke:#fff}
+.nd.l{opacity:.35;cursor:default}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #2a3678}
+.st{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ib{background:#13214f;border-radius:12px;padding:8px 12px;margin:8px 0}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bg .card{margin:0;text-align:center}
+.lock{opacity:.4}
+.mi{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div id="dark"></div>
+<button id="mute" onclick="toggleMute()">🔊</button>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="toast"></div>
+
+<script>
+/* ========== ابزارها ========== */
+const $=s=>document.querySelector(s);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const TMAX=40;
+const KEY='setaregan_v1';
+
+/* ========== صدا ========== */
+let AC=null,MUTE=false;
+function tone(f,d,t,v,dl){if(MUTE)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+(dl||0);v=v||.08;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sfx={ok(){tone(660,.18);tone(880,.3,'sine',.08,.12)},bad(){tone(190,.35,'triangle',.1)},star(){tone(520,.15);tone(660,.15,'sine',.08,.12);tone(880,.3,'sine',.08,.24)},shield(){tone(400,.2,'square',.04)}};
+function toggleMute(){MUTE=!MUTE;$('#mute').textContent=MUTE?'🔇':'🔊'}
+
+/* ========== داده‌ی ایستگاه‌ها ========== */
+const ST=[
+{n:'اقسوس؛ شبِ تصمیم',ic:'🏛️',
+intro:'در شهر افسوس، دقیانوس مردم را به پرستش غیرخدا وادار کرده است. تملیخا و چند جوانِ باایمان باید تصمیم بگیرند: ماندن و سکوت، یا رفتن و توکل.',
+bashir:'من بشیرم؛ راوی این مسیر. چراغِ اصحابِ کهف را به تو می‌سپارم. بیا ببینیم آن شب در افسوس چه گذشت.',
+bk:'خلاصه: جوانانی در شهر افسوس به خدای یکتا ایمان داشتند. دقیانوس، حاکمِ ستمگر، مردم را به پرستش غیرخدا فرامی‌خواند. آنان در برابر او ایستادند، ترسیدند اما از ایمان خود کوتاه نیامدند و راهِ خروج از شهر را برگزیدند.',
+it:[
+{k:'q',q:'جوانانِ داستان در کدام شهر زندگی می‌کردند و چه کسی بر آن حکومت می‌کرد؟',o:['شهر افسوس؛ دقیانوس','شهر افسوس؛ نمرود','شهر انطاکیه؛ دقیانوس','شهر بابل؛ بخت‌النصر'],h:'هم نامِ شهر و هم نامِ حاکم را باید درست به یاد داشته باشی.',w:'داستان در شهر افسوس رخ داد و حاکم ستمگرِ آن دقیانوس بود.'},
+{k:'q',q:'کدام عامل بیش از همه جوانان را به ترک شهر واداشت؟',o:['حفظ ایمان به خدای یکتا در برابر فشار حاکم','ترس از وقوع جنگ میان شهرها','نارضایتی از وضع اقتصادی شهر','شکست در رقابتی با دیگر جوانان'],h:'مسئله، دین و عقیده بود نه معیشت.',w:'آنان برای حفظ ایمانشان در برابر فشارِ حاکمِ مشرک، شهر را ترک کردند.'},
+{k:'q',q:'جوانان هنگام پناه بردن به غار، از خدا چه خواستند؟',o:['رحمتی از نزد خود و فراهم شدنِ راهِ رشد و رستگاری','پیروزی بر سپاه دقیانوس و نابودی او','ثروت و امنیت در شهری دیگر','بازگشتی سریع به شهر و خانواده'],h:'دعای آنان با «ربنا آتنا من لدنک رحمة» آغاز می‌شود.',w:'آنان گفتند: «پروردگارا! از نزد خود رحمتی به ما عطا کن و راهِ رشد و رستگاری را برایمان فراهم ساز.»'},
+{k:'q',q:'در برابر دقیانوس، تملیخا و یارانش چه موضعی گرفتند؟',o:['گفتند پروردگارِ ما پروردگارِ آسمان‌ها و زمین است و جز او را نمی‌خوانیم','خواستند مهلتی بدهد تا درباره‌ی دین او بیندیشند','گفتند به دین او احترام می‌گذارند ولی راه خودشان را می‌روند','گفتند اگر آزادشان بگذارد از شهر می‌روند'],h:'موضع آنان قاطع بود، نه مصلحت‌جویانه.',w:'آنان آشکارا گفتند: پروردگارِ ما پروردگارِ آسمان‌ها و زمین است و هرگز جز او کسی را نمی‌خوانیم.'},
+{k:'q',q:'«تلنگر» این بخش از داستان به ما چه می‌گوید؟',o:['با توکل بر خدا، حتی بی‌پشتوانه‌ی مادی می‌توان راه حق را برگزید','با جدا شدن از جامعه، ایمان همیشه حفظ می‌شود','برای زنده ماندن باید در برابر ظلم سکوت کرد','قدرت ظاهری برای حفظ ایمان کافی است'],h:'پیام کلیدی درس: «خدا کافی است».',w:'جوانان با تکیه بر خدا راه حق را انتخاب کردند؛ پیام تلنگر این است که خدا برای بنده‌اش کافی است.'}
+]},
+{n:'دشتِ چوپان',ic:'🐑',
+intro:'جوانان از شهر بیرون آمده‌اند و در دشت پیش می‌روند. هر که از حق دل می‌کَند، در راه همسفری می‌یابد.',
+bashir:'در این دشت، دو همراهِ ناگهانی پیدا شد؛ یکی با عصا و دیگری با وفا. به رویدادها دقت کن.',
+bk:'خلاصه: در مسیر، چوپانی با سگش به جوانان پیوست. چوپان سخنِ آنان را حق یافت و همراه شد؛ سگ نیز تا آستانه‌ی غار با آنان ماند. هدایت به شغل و جایگاه وابسته نیست.',
+it:[
+{k:'q',q:'در مسیرِ جوانان، چه کسانی به آنان پیوستند؟',o:['چوپانی همراه سگش','کاروانی از بازرگانانِ مؤمن','راهنمایی از اهل شهر','پیرمردی که غار را می‌شناخت'],h:'یک انسان و یک حیوان.',w:'چوپانی با سگِ وفادارش به جوانان پیوست.'},
+{k:'q',q:'چوپان به چه دلیل با جوانان همراه شد؟',o:['سخنان آنان را حق یافت و ایمان آورد','از دقیانوس ناراضی بود و می‌خواست انتقام بگیرد','گوسفندانش را در شهر از دست داده بود','به امید پاداش از جوانان همراه شد'],h:'انگیزه‌اش ایمان بود نه سود یا کینه.',w:'چوپان پس از شنیدن سخنانِ جوانان، آن را حق دانست و با آنان همراه شد.'},
+{k:'q',q:'بر پایه‌ی آیات، سگِ اصحاب کهف در غار چه جایگاهی داشت؟',o:['بر آستانه‌ی غار، دست‌هایش را گشوده بود و مراقبت می‌کرد','در عمق غار کنار جوانان خوابیده بود','بیرون غار مراقب گله‌ی چوپان بود','در میانه‌ی راه از آنان جدا شد و به دشت بازگشت'],h:'قرآن می‌فرماید: «وَ كَلْبُهُمْ باسِطٌ ذِراعَيْهِ بِالْوَصيد».',w:'سگ در آستانه‌ی غار، دست‌هایش را گسترده بود و پاسبانی می‌کرد.'},
+{k:'q',q:'مهم‌ترین درس همراهی چوپان با جوانان چیست؟',o:['هدایت و ایمان به شغل و جایگاه اجتماعی وابسته نیست','پیروی از حق نیازمند پشتوانه‌ی گروهی بزرگ است','ایمان آوردن فقط پس از سال‌ها تحصیل ممکن است','هر که به حق می‌پیوندد باید همه‌ی دارایی‌اش را ببخشد'],h:'یک چوپان ساده هم پیوست.',w:'حقیقت‌جویی به شغل و موقعیت اجتماعی وابسته نیست؛ هر دلِ آماده‌ای می‌تواند هدایت شود.'},
+{k:'q',q:'عبارت «رَبَطْنا عَلى قُلوبِهِم» دربارهٔ جوانان یعنی چه؟',o:['خدا به دل‌هایشان استواری و آرامش بخشید','دل‌هایشان را به یکدیگر وابسته کرد تا جدا نشوند','دل‌هایشان را از یاد خانواده پاک کرد','ترس را کاملاً از وجودشان ریشه‌کن کرد'],h:'«ربط» یعنی بستن و محکم کردن.',w:'خدا دل‌های آنان را محکم و آرام کرد تا در برابر ترس و فشار استوار بمانند.'},
+{k:'order',title:'ترتیبِ رویدادها',desc:'رویدادهای داستان را به ترتیب وقوع بزن.',steps:['جوانان در افسوس به خدای یکتا ایمان آوردند','با دقیانوس روبه‌رو شدند و تصمیم به ترک شهر گرفتند','در راه، چوپان و سگش به آنان پیوستند','در غار پناه گرفتند و دعا کردند','به خوابی طولانی فرو رفتند']}
+]},
+{n:'غار؛ پناهگاهِ نور',ic:'🕳️',
+intro:'در غار، آرامشی هست که از رحمت خداست. جوانان دعا کردند و به خوابی طولانی رفتند؛ نگهبانِ آنان همان بود که «ربّ» آنان بود.',
+bashir:'غار فقط سنگ نبود؛ جلوه‌ی ربوبیت بود. «ربّ» یعنی پرورنده و تدبیرکننده.',
+bk:'خلاصه: آنان با دعای «ربنا آتنا من لدنک رحمة» به غار پناه بردند. خدا آنان را سال‌ها در خواب نگه داشت، بدن‌هایشان را حفظ کرد و پس از بیداری، نشانه‌ی قدرتش را به مردم نمایاند. تلنگر داستان: «خدا کافی است».',
+it:[
+{k:'q',q:'مجموعِ مدتی که قرآن برای خوابِ اصحاب کهف ذکر می‌کند چقدر است؟',o:['۳۰۹ سال','۳۰۰ سال','۳۹۰ سال','۱۰۹ سال'],h:'قرآن می‌گوید: سیصد سال و نُه سال بر آن افزودند.',w:'قرآن مدت خواب آنان را سیصد سال و نُه سال دیگر، یعنی ۳۰۹ سال، بیان می‌کند.'},
+{k:'q',q:'بر پایه‌ی آیات، خدا برای حفظ بدن‌های خفتگان چه کرد؟',o:['آنان را به سمت راست و چپ می‌گرداند','دهانه‌ی غار را با دیواری سنگی پوشاند','گیاهان غار را مایه‌ی تغذیه‌ی آنان قرار داد','فرشتگان را آشکارا در برابر غار نگهبان کرد'],h:'«وَ نُقَلِّبُهُمْ ذاتَ الْيَمينِ وَ ذاتَ الشِّمال».',w:'آنان به راست و چپ گردانده می‌شدند و خدا بدن‌هایشان را نگه می‌داشت.'},
+{k:'q',q:'کدام جمله مفهومِ «ربّ» را بهتر نشان می‌دهد؟',o:['پروردگاری که پرورش و تدبیرِ امور را در دست دارد','آفریننده‌ای که پس از آفرینش دخالتی ندارد','فرمانروایی که فقط قانون می‌گذارد','نیرویی که تنها در سختی‌ها یاری می‌کند'],h:'«ربّ» از ریشه‌ی تربیت و پرورش است.',w:'ربّ یعنی پروردگار؛ کسی که پرورش، تدبیر و سرپرستی همه‌ی امور را بر عهده دارد.'},
+{k:'q',q:'چرا اصحاب کهف دعای خود را با «ربّنا» آغاز کردند؟',o:['چون خدا را پرورنده و تدبیرکننده‌ی زندگی خود می‌دانستند','چون این واژه فقط ویژه‌ی دعاهای شبانه است','چون باید هر دعا را حتماً با این واژه آغاز کرد و دلیل دیگری ندارد','چون این نامِ خاصِ خدا در زبان آنان بود'],h:'به معنای واژه‌ی «ربّ» فکر کن.',w:'آنان خدا را ربّ، یعنی پرورنده و مدبّر امور خود می‌دانستند و از او کمک می‌خواستند.'},
+{k:'q',q:'هنگام بیداری، چه نشانه‌ای نشان داد که زمانی بسیار طولانی گذشته است؟',o:['سکه‌ی قدیمی آنان و دگرگونیِ شهر و مردم','دراز شدن ریش و ناخن‌هایشان','فرسوده شدن دیوارهای غار','پیر شدنِ خودشان'],h:'یکی از جوانان برای خرید غذا به شهر رفت.',w:'سکه‌ی کهنه و تغییرِ شهر و مردم نشان داد که سال‌ها گذشته است.'},
+{k:'q',q:'«تلنگرِ» داستانِ اصحاب کهف به ما چیست؟',o:['اگر خدا همراهمان باشد، از هر چیز بی‌نیاز می‌شویم و در راه حق نمی‌هراسیم','اگر از جامعه جدا شویم ایمانمان همیشه محفوظ می‌ماند','باید برای زنده ماندن در برابر ظلم سکوت کنیم','نیرومندی ظاهری برای حفظ ایمان کافی است'],h:'پیام را در سه کلمه بگو: «خدا کافی است».',w:'تلنگر این است که با اعتماد به خدا، در مسیر حق تنها نیستیم و او برای ما کافی است.'},
+{k:'q',q:'کدام رفتار نشانه‌ی سپاس از نعمت‌های ربوبی است؟',o:['به‌کار بردن نعمت در مسیر بندگی و کمک به دیگران','فقط گفتنِ «الحمدلله» بدون تغییر در رفتار','پنهان کردن نعمت‌ها از دیگران','پرهیز از بهره‌گیری از نعمت‌ها'],h:'سپاس هم زبانی است، هم عملی.',w:'سپاس راستین یعنی دیدنِ نعمت، شناختنِ صاحب آن و به‌کار بردنش در راهِ درست.'},
+{k:'q',q:'غار برای جوانان چه بود؟',o:['پناهگاهی که با رحمت خدا برایشان گسترده شد','مخفیگاهی برای جمع‌کردن نیرو و حمله به شهر','پایگاهی برای تبلیغ در میان مردم','جایی برای دور شدن از مردم و پایان مسئولیت'],h:'آیه: «يَنْشُرْ لَكُمْ رَبُّكُمْ مِنْ رَحْمَتِهِ».',w:'غار پناهگاهی بود که خدا با رحمتش برای آنان گسترده کرد.'},
+{k:'match',title:'نعمت‌های ربوبی',desc:'هر نشانه‌ی ربوبیت را به اثرش وصل کن. ابتدا از ستون راست یک مورد و بعد جفتش را از ستون چپ بزن.',pairs:[['خوابِ ۳۰۹ ساله','نجات از آسیب دقیانوس'],['گردش به راست و چپ','سلامتِ بدن در طولِ خواب'],['کنار رفتنِ آفتاب از دهانه‌ی غار','پرهیز از گرمای آسیب‌رسان'],['ربط بر دل‌ها','ثبات و آرامش دل']]},
+{k:'order',title:'پلکانِ سپاس',desc:'پله‌های سپاس را به ترتیب بالا برو.',steps:['نعمت را می‌بینم','صاحب نعمت، یعنی خدا، را می‌شناسم','با زبان سپاس می‌گویم','نعمت را با عمل درست به‌کار می‌گیرم','نعمت را با دیگران تقسیم می‌کنم']}
+]},
+{n:'تگزاس؛ اتاقِ پرسش‌ها',ic:'🌵',
+intro:'از غارِ دورِ تاریخ می‌رسیم به اتاقی در تگزاس. دختری به نام تینا مری پرسش‌هایی دارد؛ پرسش‌هایی که او را به سمت نور می‌برد.',
+bashir:'بعضی غارها از سنگ نیستند؛ از پرسش‌اند. پرسیدن، اولین گام هدایت است.',
+bk:'خلاصه: تینا مری در تگزاس، با پدری کشیش، با سوره‌ی توحید آشنا شد و پرسش‌هایش او را به سوی اسلام برد. او نام «نجمه» را برگزید. مانند اصحاب کهف، با شناخت توحید راه را انتخاب کرد.',
+it:[
+{k:'q',q:'کدام مورد دربارهٔ خانواده و محیط زندگی تینا مری درست است؟',o:['پدرش کشیش بود و او در تگزاس زندگی می‌کرد','پدرش کشیش بود، اما او در انگلستان زندگی می‌کرد','پدرش از علمای مسلمان بود و او در تگزاس زندگی می‌کرد','خانواده‌اش بی‌دین بودند و در تگزاس زندگی می‌کردند'],h:'نام ایالت و شغل پدر را با هم در نظر بگیر.',w:'تینا مری در تگزاس زندگی می‌کرد و پدرش کشیش بود.'},
+{k:'q',q:'چه چیزی توجه تینا مری را به اسلام جلب کرد؟',o:['آشنایی با سوره‌ی توحید و پیام یگانگیِ خدا','خواندن داستان اصحاب کهف در کتابی تاریخی','گفت‌وگو با گردشگری ایرانی در تگزاس','تماشای مستندی درباره‌ی مشهد'],h:'سوره‌ای کوتاه با چهار آیه.',w:'آشنایی با سوره‌ی توحید و پیامِ خدای یگانه او را به سوی اسلام برد.'},
+{k:'q',q:'شباهت اصلی تینا مری با اصحاب کهف چیست؟',o:['هر دو با شناخت توحید، راه حق را آگاهانه برگزیدند','هر دو ناچار شدند پنهانی از شهر خود بگریزند','هر دو به‌خاطر فشار حکومت، دین خود را تغییر دادند','هر دو سال‌ها در انزوا زندگی کردند و سپس بازگشتند'],h:'به محور درس فکر کن: توحید و انتخاب.',w:'نقطه‌ی مشترک، انتخاب آگاهانه‌ی راه توحید بود، هرچند شرایط آنان متفاوت بود.'},
+{k:'q',q:'نام «نجمه» که او برگزید، به چه معناست؟',o:['ستاره','نور','هدایت','آرامش'],h:'نام ستاره‌ی پایانیِ مسیر ماست.',w:'«نجمه» یعنی ستاره؛ همان ستاره‌ای که در پایان مسیرِ ما می‌درخشد.'},
+{k:'order',title:'پازلِ توحید',desc:'آیات سوره‌ی توحید را به ترتیب بچین.',steps:['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَ لَمْ يُولَدْ','وَ لَمْ يَكُنْ لَهُ كُفُواً أَحَدٌ']},
+{k:'match',title:'آیه و معنا',desc:'هر آیه را به معنایش وصل کن. ابتدا از ستون راست یک آیه را بزن.',pairs:[['قُلْ هُوَ اللَّهُ أَحَدٌ','بگو او خدایی یکتاست'],['اللَّهُ الصَّمَدُ','خدایی که همه به او نیازمندند و او بی‌نیاز است'],['لَمْ يَلِدْ وَ لَمْ يُولَدْ','نه فرزندی دارد و نه فرزندِ کسی است'],['وَ لَمْ يَكُنْ لَهُ كُفُواً أَحَدٌ','و هیچ‌کس همتای او نیست']]}
+]},
+{n:'مشهد و شیراز؛ گنبدِ سبز',ic:'🕌',
+intro:'نجمه به ایران آمد؛ به مشهد و شیراز، به زیر گنبدی سبز. هر زیارت یادآورِ راهی است که به خدا می‌رسد.',
+bashir:'ستاره‌ها وقتی می‌درخشند که چیزی را رها کنند: تاریکی، ترس یا تردید.',
+bk:'خلاصه: نجمه به زیارت امام رضا (ع) در مشهد و شاه‌چراغ در شیراز رفت. مشترکِ او و اصحاب کهف، رها کردنِ وابستگی‌ها و گام‌برداشتن در راه توحید است.',
+it:[
+{k:'q',q:'نجمه در مشهد به زیارتِ کدام امام رفت؟',o:['امام رضا (ع)','امام کاظم (ع)','امام جواد (ع)','امام حسین (ع)'],h:'مرقد در مشهد، ایران.',w:'مرقد مطهر امام رضا (ع) در مشهد است.'},
+{k:'q',q:'شاه‌چراغ در شیراز آرامگاهِ چه کسی است؟',o:['احمد بن موسی (ع)، برادر امام رضا (ع)','احمد بن موسی (ع)، فرزند امام رضا (ع)','حضرت معصومه (س)، خواهر امام رضا (ع)','عبدالعظیم حسنی، از نوادگان امام حسن (ع)'],h:'او فرزند امام کاظم (ع) است.',w:'شاه‌چراغ آرامگاهِ احمد بن موسی (ع)، فرزندِ امام کاظم (ع) و برادرِ امام رضا (ع) است.'},
+{k:'q',q:'کدام عبارت پیامِ مشترکِ سفر نجمه و داستان غار را بهتر نشان می‌دهد؟',o:['هدایت‌یافتن به گام‌برداشتن در مسیر نیاز دارد','شناخت قلبی کافی است و عمل لازم نیست','هدایت فقط در محیط آشنا و بی‌دشواری ممکن است','هدایت یعنی همه‌ی پرسش‌ها پیش از حرکت پاسخ داده شده باشد'],h:'هر دو داستان با «رفتن» همراه بود.',w:'هم جوانان غار و هم نجمه پس از شناخت، دست به عمل زدند و راه افتادند.'},
+{k:'q',q:'چرا زیارتِ امام ما را به توحید نزدیک‌تر می‌کند؟',o:['چون امامان ما را به خدا و راهِ بندگی راهنمایی می‌کنند و زیارت یادآور این راه است','چون امامان به جای خدا حاجت می‌دهند','چون زیارت جایگزین نماز است','چون در حرم احکام عبادت تغییر می‌کند'],h:'راهنما با مقصد فرق دارد.',w:'امامان راهنمای ما به سوی خدایند؛ زیارت آنان یادآور راهِ بندگی است.'},
+{k:'match',title:'ستاره‌هایی که رها کردند',desc:'هر چیزی را که رها کردند به آنچه یافتند وصل کن. ابتدا از ستون راست یک مورد را بزن.',pairs:[['دلبستگی به آسایش شهر','رحمتی که خدا در غار گسترد'],['خانه‌ی آشنا و محیطِ تگزاس','نام نجمه و راهِ توحید'],['ترس از دقیانوس','دل‌های استوار با ربطِ الهی'],['همراهی با جمعِ بی‌ایمان','همراهیِ اهلِ حق']]}
+]},
+{n:'کارگاهِ نماز',ic:'🤲',
+intro:'هر روز، پنج بار، به کارگاهی می‌رویم که در آن راه را دوباره از خدا می‌خواهیم: نماز.',
+bashir:'نماز؛ «اهدنا الصراط المستقیم» تکرارِ همین مسیر است. آماده‌ای قاضیِ نماز شوی؟',
+bk:'خلاصه: در نمازهای صبح، مغرب و عشا، حمد و سورهٔ دو رکعتِ اول بلند، و در ظهر و عصر آهسته خوانده می‌شود. در حمد از خدا هدایت به صراط مستقیم می‌خواهیم. ذکر رکوع و سجده تسبیح خداست.',
+it:[
+{k:'q',q:'در کدام نمازها حمد و سوره‌ی دو رکعتِ اول بلند خوانده می‌شود؟',o:['صبح، مغرب و عشا','ظهر، عصر و عشا','صبح، ظهر و مغرب','مغرب، عشا و عصر'],h:'نمازهای شب و بامداد.',w:'در نمازهای صبح، مغرب و عشا، حمد و سورهٔ دو رکعتِ اول بلند خوانده می‌شود.'},
+{k:'q',q:'حمد و سوره‌ی نماز ظهر و عصر چگونه خوانده می‌شود؟',o:['آهسته (اخفات)','بلند (جهر) در هر دو رکعت اول','در رکعت اول بلند و در رکعت دوم آهسته','فقط سوره بلند و حمد آهسته'],h:'نمازهای روز.',w:'در نماز ظهر و عصر، حمد و سوره آهسته خوانده می‌شود.'},
+{k:'q',q:'کدام ذکر مخصوصِ سجده است؟',o:['سبحان ربی الاعلی و بحمده','سبحان ربی العظیم و بحمده','بحول الله و قوته اقوم و اقعد','الحمد لله رب العالمین'],h:'در سجده، خدا را «اعلی» می‌خوانیم.',w:'ذکر سجده «سبحان ربی الاعلی و بحمده» و ذکر رکوع «سبحان ربی العظیم و بحمده» است.'},
+{k:'q',q:'در سوره‌ی حمد، کدام جمله درخواستِ هدایت است؟',o:['اهدنا الصراط المستقیم','ایاک نعبد و ایاک نستعین','مالک یوم الدین','غیر المغضوب علیهم و لا الضالین'],h:'فعل «اهدِ» یعنی هدایت کن.',w:'«اهدنا الصراط المستقیم» یعنی ما را به راهِ راست هدایت کن.'},
+{k:'q',q:'«صراط مستقیم» یعنی چه؟',o:['راهِ راست و بی‌انحراف که به خدا می‌رسد','راهی کوتاه که بدون زحمت به مقصد می‌رسد','راهی که اکثر مردم در آن حرکت می‌کنند','راهی که فقط پیامبران می‌توانند در آن گام بگذارند'],h:'مستقیم: راست و بدون کجی.',w:'صراط مستقیم، راهِ راست و بدون کجی است که انسان را به خدا می‌رساند.'},
+{k:'q',q:'چرا با وجود هدایت‌شدن، هر روز در نماز «اهدنا الصراط المستقیم» می‌گوییم؟',o:['چون ثابت ماندن در راه حق و هدایتِ بیشتر همیشه نیاز ماست','چون تکرارِ این عبارت شرطِ صحتِ نماز است و معنایش اهمیتی ندارد','چون خدا دعا را فقط یک بار در روز می‌پذیرد','چون هنوز راه را نمی‌شناسیم و باید از صفر یاد بگیریم'],h:'هدایت یک پله نیست، یک پلکان است.',w:'هدایت مراتب دارد و ما همیشه به ثباتِ بیشتر در راه نیازمندیم.'},
+{k:'q',q:'متنِ مناجاتِ پایان درس از کدام دعای صحیفه‌ی سجادیه است؟',o:['دعای هفتم','دعای اول','دعای بیستم (مکارم‌الاخلاق)','دعای چهل و هفتم'],h:'عددی تک‌رقمی.',w:'بنا بر یادداشتِ کتاب، این مناجات از دعای هفتم صحیفه‌ی سجادیه است.'},
+{k:'q',q:'عرفان درگیرِ بازی است و وقت نماز رسیده. کدام رفتار با پیام «خدا کافی است» سازگارتر است؟',o:['بازی را متوقف کند و نماز را در اولِ وقت بخواند','بازی را تمام کند و بعد نماز را با حضور قلب بیشتر بخواند','نمازش را کوتاه کند تا بازی از دست نرود','از دوستش بخواهد به جای او بازی کند و بعد نماز بخواند'],h:'اولویت‌ها را مرتب کن.',w:'کسی که خدا را کافی می‌داند، نماز را بر سرگرمی مقدم می‌کند.'},
+{k:'judge',title:'قاضیِ نماز',desc:'درست یا نادرست بودنِ هر پرونده را تعیین کن.',cases:[
+{s:'علی در نماز مغرب، حمد و سوره‌ی دو رکعتِ اول را بلند خواند.',ok:true,why:'در مغرب، حمد و سوره‌ی دو رکعت اول بلند خوانده می‌شود.'},
+{s:'مریم در نماز عصر، حمد و سوره را بلند خواند.',ok:false,why:'در ظهر و عصر، حمد و سوره آهسته خوانده می‌شود.'},
+{s:'در رکعتِ سوم و چهارمِ نماز عشا، حمد یا تسبیحات آهسته خوانده می‌شود.',ok:true,why:'در رکعت‌های سوم و چهارم، قرائت آهسته است.'},
+{s:'در سجده می‌گوییم «سبحان ربی العظیم و بحمده».',ok:false,why:'این ذکر رکوع است؛ ذکر سجده «سبحان ربی الاعلی و بحمده» است.'},
+{s:'با گفتنِ «اهدنا الصراط المستقیم» از خدا می‌خواهیم در مسیر درست ثابت‌قدم بمانیم.',ok:true,why:'این عبارت درخواست هدایت و پایداری در صراط مستقیم است.'},
+{s:'در نماز صبح، حمد و سوره‌ی دو رکعت اول آهسته خوانده می‌شود.',ok:false,why:'در نماز صبح، حمد و سوره‌ی دو رکعت اول بلند خوانده می‌شود.'}
+]}
+]}
+];
+
+const NOTES=[
+['ایمان یعنی ایستادن بر حق، حتی وقتی قدرتمندی دیگران را به غیرخدا می‌خواند.','ترسیدن عیب نیست؛ ترک راهِ حق به‌خاطر ترس عیب است.','تلنگر: وقتی خدا کافی است، تنها ماندن در مسیر حق هم تنهایی نیست.'],
+['هدایت به شغل و جایگاه وابسته نیست؛ دلِ آماده کافی است.','همراهِ خوب راه را کوتاه می‌کند؛ وفاداری حتی در یک سگ هم ارزشمند است.','هر که حق را بشنود و بپذیرد، جزو کاروان می‌شود.'],
+['«ربّ» یعنی پرورنده و تدبیرکننده؛ آنچه داریم از اوست.','سپاسِ واقعی یعنی دیدنِ نعمت، شناختنِ صاحبِ آن و به‌کار بردنش در راه درست.','پناه بردن به خدا یعنی تلاش را رها نکردن و نتیجه را به او سپردن.'],
+['پرسش‌گری صادقانه در اتاقی دور هم می‌تواند دری به سوی توحید باشد.','سوره‌ی توحید در چهار آیه، خدا را یکتا، بی‌نیاز و بی‌همتا معرفی می‌کند.','شباهتِ نجمه و اصحاب کهف: انتخابِ آگاهانه‌ی راه توحید.'],
+['زیارت یادآوریِ راه بندگی و پیمودنِ آن به همراه راهنمایانِ الهی است.','برای رسیدن به نور باید چیزی را رها کرد: ترس، تردید یا دلبستگیِ بی‌جا.','هدایت، شناخت است و گام‌برداشتن.'],
+['در نمازهای صبح، مغرب و عشا، دو رکعتِ اول بلند و در ظهر و عصر آهسته خوانده می‌شود.','«اهدنا الصراط المستقیم» یعنی خدایا مرا در راه راست ثابت‌قدم نگه دار.','نماز، تمرینِ روزانه‌ی «خدا کافی است» است.']
+];
+const IBRAT=NOTES.reduce((a,b)=>a.concat(b),[]);
+
+const MS=['امروز نمازم را اول وقت بخوانم.','یک بار سوره‌ی توحید را با معنا بخوانم.','به یک نفر کمک کنم.','یکی از نعمت‌های خدا را نام ببرم و سپاس بگویم.','کاری را که می‌دانم درست است، بدون تردید و با توکل انجام دهم.','معنی «اهدنا الصراط المستقیم» را برای یک نفر توضیح دهم.'];
+const BD=[['truth','🌿','راستگو','ایستگاه «دشتِ چوپان» را بدون پاسخ اشتباه تمام کن.'],['loyal','🐕','وفادار','سه پاسخ درست با کمک سگ وفادار بده.'],['quest','❓','پرسش‌گر','ایستگاه تگزاس را تمام کن.'],['ibrat','💡','عبرت‌آموز','سه پرسشِ برگشتی را درست پاسخ بده.']];
+
+/* ========== وضعیت ========== */
+function fresh(){return {mode:'solo',score:0,mini:0,mstars:0,done:[],pw:{dog:3,eye:3,adv:3,tw:3,naj:2},bd:{},c:{dog:0,retry:0},shadow:0,teams:[],turn:0,ms:{d:'',l:[]}}}
+function load(){try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.pw)return Object.assign(fresh(),g,{shadow:0,mode:'solo',teams:[],turn:0})}catch(e){}return fresh()}
+function save(){if(G.mode==='solo'){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}}
+let G=load(),SI=0,QI=0,PR=false,Q=null,M=null,queue=[],scr='o',tmr=null,runWrong=0,TN=3,TNAMES=[];
+
+function P(){return G.mode==='team'?G.teams[G.turn]:G}
+function total(o){return o.score+o.mini+(o.mstars||0)}
+function addScore(n){P().score+=n}
+function addMini(n){P().mini+=n}
+function rank(o){const t=total(o);const all=G.done.length>=ST.length;if(all&&t>=75)return['ستاره‌ی هدایت','✨'];if(t>=40)return['همراه','🌙'];if(t>=15)return['رهرو','🧭'];return['مسافر','🎒']}
+function setShadow(v){G.shadow=Math.max(0,Math.min(5,v));$('#dark').style.opacity=Math.min(.42,G.shadow*.08)}
+function giveBd(k){if(!G.bd[k]){G.bd[k]=1;const b=BD.find(x=>x[0]===k);toast('🏅 نشان جدید: '+b[2])}}
+function checkBadges(){if(G.c.dog>=3)giveBd('loyal');if(G.done.includes(3))giveBd('quest');if(G.c.retry>=3)giveBd('ibrat')}
+
+/* ========== رابط ========== */
+function put(h){$('#app').innerHTML=h}
+function show(h){stopT();ovClose();scr='o';put(h);window.scrollTo(0,0)}
+function ovShow(h){$('#ov').innerHTML='<div class="ovin">'+h+'</div>';$('#ov').style.display='flex'}
+function ovClose(){$('#ov').style.display='none';$('#ov').innerHTML=''}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+function stopT(){if(tmr){clearInterval(tmr);tmr=null}}
+function bash(t){return '<div class="bash"><span class="av">🧓</span><div><b>بشیر:</b> '+t+'</div></div>'}
+function hud(){const o=P(),r=rank(o);return '<div class="hud"><div>'+(G.mode==='team'?'🚩 '+esc(o.name):r[1]+' '+r[0])+'</div><div>⭐ '+fa(total(o))+'</div><div class="sh">'+'🌑'.repeat(G.shadow)+'⚪'.repeat(5-G.shadow)+'</div></div>'}
+
+/* ========== خانه ========== */
+function home(){
+ G=load();setShadow(0);
+ const r=rank(G);
+ show('<div class="card c"><div class="logo">🏮</div><h1>ستارگانِ راه</h1><p class="sub">همراهِ اصحابِ کهف و نجمه، ستاره‌های مسیرِ هدایت را روشن کن</p><p style="margin-top:8px">'+r[1]+' '+r[0]+' · ⭐ '+fa(total(G))+'</p></div>'
+ +bash('سلام، من بشیرم. چراغِ اصحابِ کهف را به تو می‌سپارم. شش ایستگاه پیش رو داری؛ در هر کدام یک ستاره‌ی مسیر را روشن کن.')
+ +'<div class="c"><button class="btn def" onclick="map()">'+(G.done.length?'ادامه‌ی سفر':'شروع سفر')+'</button><br>'
+ +'<button class="btn g" onclick="teamSetup()">👥 کاروانِ کلاسی</button>'
+ +'<button class="btn g" onclick="notes()">📖 یادداشت‌های بشیر</button>'
+ +'<button class="btn g" onclick="missions()">🎯 ماموریت‌های روزانه</button>'
+ +'<button class="btn g" onclick="badges()">🏅 نشان‌ها</button>'
+ +'<button class="btn g" onclick="help()">❓ راهنما</button>'
+ +'<button class="btn g" onclick="resetAll()">🗑️ پاک‌کردن پیشرفت</button></div>');
+}
+function resetAll(){if(confirm('همه‌ی پیشرفت پاک شود؟')){try{localStorage.removeItem(KEY)}catch(e){}home()}}
+function saveNames(){for(let i=0;i<TN;i++){const e=$('#tn'+i);if(e)TNAMES[i]=e.value}}
+function setTN(n){saveNames();TN=n;teamSetup()}
+function teamSetup(){
+ let h='<div class="card"><h2>👥 کاروانِ کلاسی</h2><p>تعداد گروه‌ها را انتخاب کن و نام‌ها را بنویس. گروه‌ها به‌نوبت پاسخ می‌دهند؛ سایه و توانایی‌ها مشترک است ولی امتیازها جداست.</p><p>';
+ [2,3,4].forEach(n=>{h+='<button class="btn '+(n===TN?'':'g')+'" onclick="setTN('+n+')">'+fa(n)+'</button>'});
+ h+='</p>';
+ for(let i=0;i<TN;i++)h+='<input class="inp" id="tn'+i+'" placeholder="نام گروه '+fa(i+1)+'" value="'+esc(TNAMES[i]||'')+'">';
+ h+='<button class="btn def" onclick="startTeam()">شروع</button><button class="btn g" onclick="home()">بازگشت</button></div>';
+ show(h);
+}
+function startTeam(){
+ saveNames();
+ G=fresh();G.mode='team';
+ G.teams=[];for(let i=0;i<TN;i++)G.teams.push({name:(TNAMES[i]||'').trim()||('گروه '+fa(i+1)),score:0,mini:0});
+ G.turn=0;setShadow(0);map();
+}
+
+/* ========== نقشه ========== */
+const PT=[[40,190],[100,130],[60,70],[150,50],[230,100],[300,60]],FP=[325,165];
+function unlocked(i){return i===0||G.done.includes(i-1)||G.done.includes(i)}
+function map(){
+ setShadow(0);
+ const all=G.done.length>=ST.length,pts=PT.concat([FP]);
+ let svg='<svg viewBox="0 0 360 230" class="cmap">';
+ for(let i=0;i<pts.length-1;i++)svg+='<line x1="'+pts[i][0]+'" y1="'+pts[i][1]+'" x2="'+pts[i+1][0]+'" y2="'+pts[i+1][1]+'" stroke="'+(G.done.includes(i)?'#ffd770':'#3a4890')+'" stroke-width="3" stroke-dasharray="'+(G.done.includes(i)?'0':'6 5')+'"/>';
+ pts.forEach((p,i)=>{
+  const fin=i===6,d=fin?all:G.done.includes(i),ok=fin?all:unlocked(i);
+  svg+='<g class="nd '+(d?'d':'')+' '+(ok?'':'l')+'" '+(ok?'onclick="'+(fin?'finale()':'startStation('+i+')')+'"':'')+'><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(fin?21:17)+'"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="18">'+(fin?'🌟':ST[i].ic)+'</text></g>';
+ });
+ svg+='</svg>';
+ let h=hud()+'<div class="card"><h2>صورتِ فلکیِ «راه»</h2><p class="sub">ستاره‌ها را به ترتیب روشن کن. ایستگاه‌های تمام‌شده را می‌توانی برای تمرین دوباره بازی کنی.</p>'+svg+'</div>';
+ if(G.mode==='team')h+='<div class="card"><h3>🚩 امتیاز گروه‌ها</h3>'+G.teams.map((t,i)=>'<div class="row"><span>'+(i===G.turn?'👉 ':'')+esc(t.name)+'</span><b>⭐ '+fa(total(t))+'</b></div>').join('')+'</div>';
+ ST.forEach((s,i)=>{
+  const ok=unlocked(i);
+  h+='<div class="card st '+(ok?'':'lock')+'"><div><b>'+s.ic+' '+fa(i+1)+'. '+s.n+'</b><div class="sub">'+(G.done.includes(i)?'✅ روشن شد':ok?'آماده':'🔒 قفل')+'</div></div>'+(ok?'<button class="btn" onclick="startStation('+i+')">'+(G.done.includes(i)?'تمرین':'ورود')+'</button>':'')+'</div>';
+ });
+ h+='<div class="card st '+(all?'':'lock')+'"><div><b>🌟 ستاره‌ی نجمه</b><div class="sub">'+(all?'همه‌ی ایستگاه‌ها روشن شد!':'🔒 پس از روشن شدنِ همه‌ی ستاره‌ها')+'</div></div>'+(all?'<button class="btn" onclick="finale()">ورود</button>':'')+'</div>';
+ h+='<div class="c"><button class="btn g" onclick="notes()">📖 یادداشت‌ها</button><button class="btn g" onclick="badges()">🏅 نشان‌ها</button><button class="btn g" onclick="help()">❓ راهنما</button><button class="btn g" onclick="home()">🏠 خانه</button></div>';
+ show(h);
+}
+
+/* ========== ایستگاه ========== */
+function startStation(i){
+ if(!unlocked(i))return;
+ SI=i;QI=0;PR=G.done.includes(i);setShadow(0);runWrong=0;
+ queue=ST[i].it.map(it=>({it:it,retry:false}));
+ const s=ST[i];
+ show(hud()+'<div class="card c"><div class="big">'+s.ic+'</div><h2>'+s.n+'</h2><p>'+s.intro+'</p>'+(PR?'<p class="pr">🔁 حالت تمرین: امتیازی ثبت نمی‌شود و توانایی‌ها نامحدودند.</p>':'')+'</div>'+bash(s.bashir)+'<div class="c"><button class="btn def" onclick="nextItem()">بزن بریم ➜</button><button class="btn g" onclick="map()">بازگشت به نقشه</button></div>');
+}
+function nextItem(){
+ if(QI>=queue.length)return endStation();
+ const it=queue[QI].it;
+ if(it.k==='q')return showQ(it,queue[QI].retry);
+ if(it.k==='order')return mgOrder(it);
+ if(it.k==='match')return mgMatch(it);
+ if(it.k==='judge')return mgJudge(it);
+}
+function advance(){QI++;if(G.mode==='team')G.turn=(G.turn+1)%G.teams.length;nextItem()}
+function cont(){if(G.shadow>=5){caveOv();return}advance()}
+function caveOv(){
+ const c=shuf(IBRAT).slice(0,3);
+ ovShow('<div class="card c"><div class="big">🕳️</div><h2>بازگشت به غار</h2><p>سایه‌ها غلبه کردند؛ اما غار پناهگاهِ توست. چند عبرت را مرور کن و دوباره چراغ را روشن کن.</p>'+c.map(t=>'<div class="ib">💡 '+t+'</div>').join('')+'<button class="btn def" onclick="caveOk()">چراغ را روشن می‌کنم</button></div>');
+}
+function caveOk(){ovClose();setShadow(1);advance()}
+
+/* ========== پرسش ========== */
+function showQ(it,retry){
+ Q={it:it,retry:retry,opts:shuf(it.o.map((t,i)=>({t:t,c:i===0,rm:false}))),sel:null,done:false,used:false,dog:false,naj:false,hint:false,pause:false,pauseAt:0,t0:Date.now(),left:TMAX,res:false,to:false,pts:0};
+ scr='q';drawQ();startT();
+}
+function startT(){stopT();tmr=setInterval(()=>{if(!Q||Q.done||Q.pause)return;const el=(Date.now()-Q.t0)/1000;Q.left=Math.max(0,TMAX-el);tickBar();if(Q.left<=0)resolve(false,true)},250)}
+function tickBar(){const b=$('#tbar');if(b&&Q){b.style.width=(Q.left/TMAX*100)+'%'}}
+function pwBar(){
+ const L=[['dog','🐕','سگ وفادار'],['eye','👁️','نگاه راستگو'],['adv','📜','چوپان'],['tw','🤲','سپر توکل']];
+ if(SI>=3)L.push(['naj','🌟','ستاره‌ی نجمه']);
+ return L.map(x=>{const k=x[0];const dis=Q.done||(!PR&&G.pw[k]<=0&&!(k==='naj'&&Q.naj));return '<button class="pw'+(k==='naj'&&Q.naj?' on':'')+'" '+(dis?'disabled':'')+' onclick="usePw(\''+k+'\')">'+x[1]+'<small>'+x[2]+'</small><b>'+(PR?'∞':fa(G.pw[k]))+'</b></button>'}).join('');
+}
+function fbHtml(){
+ return '<div class="card fb '+(Q.res?'good':'bad')+'"><b>'+(Q.res?'آفرین! ✔':(Q.to?'زمان تمام شد ⏳':'این‌بار نشد ✖'))+'</b>'+(Q.pts?' <span class="pt">+'+fa(Q.pts)+' امتیاز</span>':'')+'<p>'+Q.it.w+'</p>'+((!Q.res&&!Q.retry)?'<p class="sm">این پرسش یک بار دیگر برمی‌گردد (با ۱ امتیاز).</p>':'')+'</div><button class="btn def" onclick="cont()">ادامه ➜</button>';
+}
+function drawQ(){
+ const s=ST[SI];
+ let h=hud()+'<div class="meta">'+s.ic+' '+s.n+' · '+fa(Math.min(QI+1,queue.length))+'/'+fa(queue.length)+(G.mode==='team'?' · نوبتِ '+esc(P().name):'')+(Q.retry?' · <b class="rt">پرسشِ دوباره (۱ امتیاز)</b>':'')+(PR?' · تمرین':'')+'</div>';
+ h+='<div class="tb"><i id="tbar"></i></div><div class="card"><div class="qt">'+Q.it.q+'</div>';
+ if(Q.hint)h+='<div class="hint">👁️ '+Q.it.h+'</div>';
+ h+='<div>'+Q.opts.map((o,i)=>{let c='opt';if(o.rm)c+=' rm';if(Q.sel===i)c+=' sel';if(Q.done){if(o.c)c+=' ok';else if(Q.sel===i)c+=' no'}return '<button class="'+c+'" '+((Q.done||o.rm)?'disabled':'')+' onclick="pick('+i+')"><span class="n">'+fa(i+1)+'</span>'+o.t+'</button>'}).join('')+'</div></div>';
+ if(Q.done)h+=fbHtml();
+ else h+='<div class="pws">'+pwBar()+'</div><div class="c"><button class="btn'+(Q.sel===null?'':' def')+'" '+(Q.sel===null?'disabled':'')+' onclick="confirmA()">ثبت پاسخ</button></div>';
+ put(h);tickBar();
+}
+function pick(i){if(!Q||Q.done||!Q.opts[i]||Q.opts[i].rm)return;Q.sel=i;drawQ()}
+function confirmA(){if(!Q||Q.done||Q.sel===null)return;resolve(Q.opts[Q.sel].c,false)}
+function spend(k){if(!PR){G.pw[k]--;save()}}
+function usePw(k){
+ if(!Q||Q.done||scr!=='q')return;
+ if(k==='naj'){if(SI<3)return;if(!Q.naj&&!PR&&G.pw.naj<=0)return;Q.naj=!Q.naj;toast(Q.naj?'🌟 ستاره‌ی نجمه فعال شد: امتیازِ پاسخ درست ×۲، ولی خطا ۲ سایه!':'ستاره‌ی نجمه غیرفعال شد.');drawQ();return}
+ if(!PR&&G.pw[k]<=0)return;
+ if(k==='tw'){
+  if(Q.sel===null){toast('ابتدا یک گزینه را انتخاب کن، سپس سپر را بزن.');return}
+  spend(k);Q.used=true;
+  const o=Q.opts[Q.sel];
+  if(o.c){resolve(true,false);return}
+  o.rm=true;Q.sel=null;sfx.shield();toast('🤲 سپر نگهت داشت؛ آن گزینه نادرست بود و کنار رفت.');drawQ();return;
+ }
+ if(k==='dog'){
+  const w=[];Q.opts.forEach((o,i)=>{if(!o.c&&!o.rm)w.push(i)});
+  if(w.length<2){toast('گزینه‌ی بیشتری برای حذف نیست.');return}
+  shuf(w).slice(0,2).forEach(i=>{Q.opts[i].rm=true});
+  if(Q.sel!==null&&Q.opts[Q.sel].rm)Q.sel=null;
+  spend(k);Q.used=true;Q.dog=true;drawQ();return;
+ }
+ if(k==='eye'){if(Q.hint){toast('نکته را قبلاً دیده‌ای.');return}spend(k);Q.hint=true;Q.used=true;drawQ();return}
+ if(k==='adv'){
+  spend(k);Q.used=true;Q.pause=true;Q.pauseAt=Date.now();
+  ovShow('<div class="card"><h3>📜 چوپانِ مشاور</h3><p>'+ST[SI].bk+'</p><div class="c"><button class="btn def" onclick="advClose()">ادامه</button></div></div>');
+ }
+}
+function advClose(){ovClose();if(Q){Q.t0+=Date.now()-Q.pauseAt;Q.pause=false;drawQ()}}
+function resolve(ok,to){
+ if(!Q||Q.done)return;
+ Q.done=true;stopT();Q.res=ok;Q.to=to;
+ const naj=Q.naj;
+ if(naj&&!PR)G.pw.naj--;
+ let pts=0;
+ if(ok){
+  pts=Q.retry?1:2;
+  if(!Q.retry&&!Q.used&&(Date.now()-Q.t0)/1000<=15)pts+=1;
+  if(naj)pts*=2;
+  if(!PR){addScore(pts);if(Q.dog)G.c.dog++;if(Q.retry)G.c.retry++}
+  sfx.ok();
+ }else{
+  runWrong++;
+  if(!Q.retry){
+   setShadow(G.shadow+(naj?2:1));
+   queue.splice(Math.min(QI+2,queue.length),0,{it:Q.it,retry:true});
+  }
+  sfx.bad();
+ }
+ Q.pts=pts;
+ checkBadges();save();drawQ();
+}
+
+/* ========== مینی‌گیم‌ها ========== */
+function mgOrder(it){
+ let o;do{o=shuf(it.steps.map((s,i)=>i))}while(o.every((v,i)=>v===i));
+ M={t:'order',it:it,ord:o,next:0,err:0,hit:[]};drawOrder();
+}
+function drawOrder(){
+ scr='m';
+ put(hud()+'<div class="meta">🎮 مینی‌گیم</div><div class="card"><h3>'+M.it.title+'</h3><p>'+M.it.desc+'</p><p class="sm">خطاها: '+fa(M.err)+'</p>'
+ +M.ord.map(i=>{const d=M.hit.includes(i);return '<button class="opt '+(d?'ok':'')+'" '+(d?'disabled':'')+' onclick="ordPick('+i+')">'+(d?'<span class="n">'+fa(M.hit.indexOf(i)+1)+'</span>':'')+M.it.steps[i]+'</button>'}).join('')+'</div>');
+}
+function ordPick(i){
+ if(i===M.next){M.hit.push(i);M.next++;sfx.ok();if(M.next>=M.it.steps.length){return mgEnd(M.err===0?3:M.err<=2?2:1)}}
+ else{M.err++;sfx.bad();toast('ترتیب درست نیست؛ دوباره بیندیش.')}
+ drawOrder();
+}
+function mgMatch(it){M={t:'match',it:it,L:it.pairs.map((p,i)=>i),R:shuf(it.pairs.map((p,i)=>i)),sel:null,done:[],err:0};drawMatch()}
+function drawMatch(){
+ scr='m';
+ put(hud()+'<div class="meta">🎮 مینی‌گیم</div><div class="card"><h3>'+M.it.title+'</h3><p>'+M.it.desc+'</p><p class="sm">خطاها: '+fa(M.err)+'</p><div class="mt"><div>'
+ +M.L.map(i=>'<button class="opt '+(M.done.includes(i)?'ok':'')+' '+(M.sel===i?'sel':'')+'" '+(M.done.includes(i)?'disabled':'')+' onclick="mSel('+i+')">'+M.it.pairs[i][0]+'</button>').join('')
+ +'</div><div>'
+ +M.R.map(i=>'<button class="opt '+(M.done.includes(i)?'ok':'')+'" '+(M.done.includes(i)?'disabled':'')+' onclick="mTry('+i+')">'+M.it.pairs[i][1]+'</button>').join('')
+ +'</div></div></div>');
+}
+function mSel(i){M.sel=i;drawMatch()}
+function mTry(j){
+ if(M.sel===null){toast('ابتدا یک مورد از ستون راست را انتخاب کن.');return}
+ if(M.sel===j){M.done.push(j);M.sel=null;sfx.ok();if(M.done.length>=M.it.pairs.length)return mgEnd(M.err<=1?3:M.err<=3?2:1)}
+ else{M.err++;M.sel=null;sfx.bad();toast('این جفت درست نیست.')}
+ drawMatch();
+}
+function mgJudge(it){M={t:'judge',it:it,i:0,err:0,ans:null};drawJudge()}
+function drawJudge(){
+ scr='m';
+ const c=M.it.cases[M.i];
+ let h=hud()+'<div class="meta">⚖️ مینی‌گیم</div><div class="card"><h3>'+M.it.title+'</h3><p class="sm">پرونده‌ی '+fa(M.i+1)+' از '+fa(M.it.cases.length)+'</p><div class="qt">'+c.s+'</div>';
+ if(M.ans===null)h+='<div class="c"><button class="btn" onclick="jAns(true)">✅ درست است</button><button class="btn g" onclick="jAns(false)">❌ نادرست است</button></div></div>';
+ else h+='<div class="card fb '+(M.ans===c.ok?'good':'bad')+'"><b>'+(M.ans===c.ok?'رأیِ درست!':'رأیِ نادرست')+'</b><p>'+c.why+'</p></div><div class="c"><button class="btn def" onclick="jNext()">'+(M.i+1<M.it.cases.length?'پرونده‌ی بعد':'اعلام رأیِ نهایی')+'</button></div></div>';
+ put(h);
+}
+function jAns(v){const c=M.it.cases[M.i];M.ans=v;if(v===c.ok)sfx.ok();else{M.err++;sfx.bad()}drawJudge()}
+function jNext(){M.i++;M.ans=null;if(M.i>=M.it.cases.length)return mgEnd(M.err===0?3:M.err===1?2:1);drawJudge()}
+function mgEnd(st){
+ if(!PR){addMini(st);save()}
+ sfx.star();
+ show(hud()+'<div class="card c"><div class="big">'+'⭐'.repeat(st)+'☆'.repeat(3-st)+'</div><h2>'+M.it.title+'</h2><p>'+(st===3?'بی‌نقص!':st===2?'خیلی خوب!':'خوب بود؛ برای ستاره‌ی بیشتر دوباره تمرین کن.')+'</p>'+(PR?'<p class="pr">حالت تمرین: ستاره‌ای ثبت نشد.</p>':'<p class="pt">+'+fa(st)+' ستاره</p>')+'</div><div class="c"><button class="btn def" onclick="advance()">ادامه ➜</button></div>');
+}
+
+/* ========== پایان ایستگاه و فینال ========== */
+function endStation(){
+ if(!PR&&!G.done.includes(SI)){G.done.push(SI);if(SI===1&&runWrong===0)giveBd('truth')}
+ checkBadges();save();
+ sfx.star();
+ const s=ST[SI],all=G.done.length>=ST.length;
+ show(hud()+'<div class="card c"><div class="big">🌟</div><h2>ستاره‌ی «'+s.n+'» روشن شد</h2>'+(PR?'<p class="pr">حالت تمرین</p>':'')+'</div><div class="card"><h3>📖 یادداشت‌های بشیر</h3>'+NOTES[SI].map(t=>'<div class="ib">💡 '+t+'</div>').join('')+'</div><div class="c"><button class="btn def" onclick="'+(all&&!PR?'finale()':'map()')+'">'+(all&&!PR?'🌟 به سوی ستاره‌ی نجمه':'بازگشت به نقشه')+'</button>'+(all&&!PR?'<button class="btn g" onclick="map()">نقشه</button>':'')+'</div>');
+}
+function finale(){
+ if(G.done.length<ST.length)return;
+ let h=hud()+'<div class="card c"><div class="logo">🌟</div><h1>ستاره‌ی نجمه</h1><p>همه‌ی ستاره‌های «راه» روشن شدند. اصحاب کهف از ترس به غار رفتند و به خدا تکیه کردند؛ نجمه از تگزاس تا گنبد سبز آمد و به توحید رسید. درس هر دو یکی است: <b>خدا کافی است.</b></p></div>'+bash('چراغ را تا همیشه روشن نگه دار؛ و آنچه می‌دانی، به آن عمل کن.');
+ if(G.mode==='team'){
+  h+='<div class="card"><h3>🏆 جدول کاروان</h3>'+G.teams.slice().sort((a,b)=>total(b)-total(a)).map((t,i)=>'<div class="row"><span>'+['🥇','🥈','🥉','🏅'][i]+' '+esc(t.name)+'</span><b>⭐ '+fa(total(t))+'</b></div>').join('')+'</div>';
+ }else{
+  const r=rank(G);h+='<div class="card c"><h3>رتبه‌ی تو</h3><div class="big">'+r[1]+'</div><b>'+r[0]+'</b><p>مجموع ستاره‌ها: '+fa(total(G))+'</p>'+(total(G)<75?'<p class="sm">برای رتبه‌ی «ستاره‌ی هدایت» به ۷۵ ستاره نیاز داری؛ ایستگاه‌ها را تمرین یا ماموریت‌ها را انجام بده.</p>':'')+'</div>';
+ }
+ h+='<div class="c"><button class="btn" onclick="home()">🏠 خانه</button><button class="btn g" onclick="map()">نقشه</button><button class="btn g" onclick="badges()">🏅 نشان‌ها</button></div>';
+ sfx.star();show(h);
+}
+
+/* ========== یادداشت‌ها، نشان‌ها، ماموریت‌ها، راهنما ========== */
+function notes(){
+ let h='<div class="card"><h2>📖 یادداشت‌های بشیر</h2><p class="sub">با روشن کردن هر ایستگاه، یادداشت‌هایش باز می‌شود.</p></div>';
+ ST.forEach((s,i)=>{h+='<div class="card '+(G.done.includes(i)?'':'lock')+'"><h3>'+s.ic+' '+s.n+'</h3>'+(G.done.includes(i)?NOTES[i].map(t=>'<div class="ib">💡 '+t+'</div>').join(''):'<p>🔒 هنوز قفل است.</p>')+'</div>'});
+ h+='<div class="c"><button class="btn" onclick="'+(G.mode==='team'?'map()':'home()')+'">بازگشت</button></div>';
+ show(h);
+}
+function badges(){
+ show('<div class="card"><h2>🏅 نشان‌ها</h2></div><div class="bg">'+BD.map(b=>'<div class="card '+(G.bd[b[0]]?'':'lock')+'"><div class="big">'+b[1]+'</div><b>'+b[2]+'</b><div class="sm">'+b[3]+'</div></div>').join('')+'</div><div class="c"><button class="btn" onclick="'+(G.mode==='team'?'map()':'home()')+'">بازگشت</button></div>');
+}
+function missions(){
+ if(G.mode==='team'){toast('ماموریت‌ها فقط در حالت تک‌نفره ثبت می‌شود.');return}
+ const d=new Date().toDateString();
+ if(G.ms.d!==d)G.ms={d:d,l:[]};
+ save();
+ show('<div class="card"><h2>🎯 ماموریت‌های روزانه</h2><p class="sub">آنچه می‌دانی، عمل کن. هر ماموریتِ انجام‌شده ۱ ستاره دارد و فردا دوباره شروع می‌شود.</p>'+MS.map((m,i)=>'<div class="mi" onclick="togM('+i+')"><span style="font-size:1.4rem">'+(G.ms.l.includes(i)?'✅':'⬜')+'</span><span>'+m+'</span></div>').join('')+'</div><div class="c"><button class="btn" onclick="home()">بازگشت</button></div>');
+}
+function togM(i){
+ const l=G.ms.l,k=l.indexOf(i);
+ if(k<0){l.push(i);G.mstars++;sfx.star()}else{l.splice(k,1);G.mstars=Math.max(0,G.mstars-1)}
+ save();missions();
+}
+function help(){
+ ovShow('<div class="card"><h2>❓ راهنما</h2><p>• تو «راوی» هستی و چراغِ اصحابِ کهف را حمل می‌کنی؛ ستاره‌های راه را در ۶ ایستگاه روشن کن.</p><p>• هر پرسش ۴۰ ثانیه وقت دارد (نوار روغنِ چراغ). یک گزینه را انتخاب و «ثبت پاسخ» را بزن؛ کلیدهای ۱ تا ۴ و Enter هم کار می‌کنند.</p><p>• پاسخ درست ۲ امتیاز؛ اگر زیر ۱۵ ثانیه و بدون کمک باشد ۱ امتیاز بیشتر. پاسخ غلط یک «سایه» می‌آورد و پرسش یک بار با ۱ امتیاز برمی‌گردد. با ۵ سایه به غار برمی‌گردی.</p><p>• 🐕 سگ وفادار: دو گزینه‌ی غلط را حذف می‌کند. 👁️ نگاه راستگو: نکته می‌دهد. 📜 چوپان: خلاصه‌ی ایستگاه. 🤲 سپر توکل: اول گزینه را انتخاب کن، بعد سپر را بزن؛ اگر غلط بود سایه‌ای نمی‌آید.</p><p>• 🌟 ستاره‌ی نجمه (از ایستگاه ۴): امتیازِ پاسخ درست دو برابر، اما خطا ۲ سایه.</p><p>• ایستگاه‌های تمام‌شده را می‌توانی تمرین کنی؛ امتیازی ثبت نمی‌شود.</p><p>• کاروان کلاسی: ۲ تا ۴ گروه، به‌نوبت؛ سایه و توانایی‌ها مشترک و امتیازها جداست.</p><div class="c"><button class="btn def" onclick="ovClose()">فهمیدم</button></div></div>');
+}
+
+/* ========== صفحه‌کلید ========== */
+document.addEventListener('keydown',e=>{
+ if(e.target&&e.target.tagName==='INPUT')return;
+ const k=e.key,ovOpen=$('#ov').style.display==='flex';
+ if(ovOpen){if(k==='Enter'){e.preventDefault();const b=$('#ov .def');if(b)b.click()}return}
+ let n=NaN;const d='۱۲۳۴'.indexOf(k);if(d>=0)n=d+1;else if('1234'.indexOf(k)>=0&&k.length===1)n=parseInt(k);
+ if(scr==='q'&&Q&&!Q.done&&n>=1&&n<=4){pick(n-1);return}
+ if(k==='Enter'){e.preventDefault();if(document.activeElement)document.activeElement.blur();const b=$('#app .def');if(b&&!b.disabled)b.click()}
+});
+
+/* ========== آسمان پرستاره ========== */
+(function(){
+ const c=$('#sky'),x=c.getContext('2d');let S=[];
+ function rs(){c.width=innerWidth;c.height=innerHeight;S=[];const n=Math.floor(c.width*c.height/5000);for(let i=0;i<n;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.5+.3,p:Math.random()*6})}
+ addEventListener('resize',rs);rs();
+ function f(t){
+  x.clearRect(0,0,c.width,c.height);
+  const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#050823');g.addColorStop(1,'#1a1642');
+  x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#fff';
+  for(const s of S){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()}
+  x.globalAlpha=1;requestAnimationFrame(f);
+ }
+ requestAnimationFrame(f);
+})();
+
+home();
+</script>
+</body>
+</html>
